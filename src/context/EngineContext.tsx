@@ -8,7 +8,6 @@ import React, {
 } from "react";
 import SoundCloudAudio from "soundcloud-audio";
 import { useSettingsStore } from "../hooks/stores/settings-store.js";
-import { usePlayerStore } from "../hooks/stores/player-store.js";
 import { normalize } from "../utils.js";
 import Hls from "hls.js";
 
@@ -36,10 +35,12 @@ player._play = (src: string | undefined) => {
   // some tracks only expose a preview stream, we skip them
   if (!src) {
     consecutiveSkips++;
+    // we stop even if the next track is the one already playing,
+    // so that a "playing" event displays it in place of the skipped one
+    player.stop();
     if (consecutiveSkips >= (player._playlist?.tracks.length ?? 0)) {
       console.warn("No playable track found in playlist");
       consecutiveSkips = 0;
-      player.stop();
       return;
     }
     console.warn("Track has no full stream, skipping");
@@ -47,10 +48,6 @@ player._play = (src: string | undefined) => {
     return;
   }
   consecutiveSkips = 0;
-  // the track we play can differ from the one selected if we skipped some
-  usePlayerStore
-    .getState()
-    .setCurrentPlayingTrack(player._playlist.tracks[player._playlistIndex]);
   if (!hls) return originalPlayFn(src);
   // when the browser does not natively support HLS (e.g. Firefox)
   // we use HLS.js to transmux the HLS stream thanks to MediaSource Extensions
