@@ -35,10 +35,10 @@ player._play = (src: string | undefined) => {
   // some tracks only expose a preview stream, we skip them
   if (!src) {
     consecutiveSkips++;
+    player.stop();
     if (consecutiveSkips >= (player._playlist?.tracks.length ?? 0)) {
       console.warn("No playable track found in playlist");
       consecutiveSkips = 0;
-      player.stop();
       return;
     }
     console.warn("Track has no full stream, skipping");
