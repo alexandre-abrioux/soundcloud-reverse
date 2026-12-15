@@ -24,6 +24,9 @@ export const PlayerProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const currentPlayingTrack = usePlayerStore(
     (state) => state.currentPlayingTrack,
   );
+  const currentPlayingPlaylist = usePlayerStore(
+    (state) => state.currentPlayingPlaylist,
+  );
   const setPaused = usePlayerStore((state) => state.setPaused);
   const setCurrentPlayingTrack = usePlayerStore(
     (state) => state.setCurrentPlayingTrack,
@@ -85,6 +88,45 @@ export const PlayerProvider: React.FC<PropsWithChildren> = ({ children }) => {
     setCurrentPlayingTrack,
     updateEngine,
   ]);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator)) return;
+    navigator.mediaSession.setActionHandler("previoustrack", () =>
+      player.previous(),
+    );
+    navigator.mediaSession.setActionHandler("nexttrack", () =>
+      player.next({ loop: true }),
+    );
+    return () => {
+      navigator.mediaSession.setActionHandler("previoustrack", null);
+      navigator.mediaSession.setActionHandler("nexttrack", null);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || !currentPlayingTrack) return;
+    const artworkUrl =
+      currentPlayingTrack.artwork_url || currentPlayingTrack.user.avatar_url;
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: currentPlayingTrack.title,
+      artist: currentPlayingTrack.user.username,
+      album: currentPlayingPlaylist?.title,
+      artwork: artworkUrl
+        ? [
+            { src: artworkUrl, sizes: "100x100" },
+            // SoundCloud serves larger sizes by swapping the "-large" suffix
+            {
+              src: artworkUrl.replace("-large", "-t300x300"),
+              sizes: "300x300",
+            },
+            {
+              src: artworkUrl.replace("-large", "-t500x500"),
+              sizes: "500x500",
+            },
+          ]
+        : [],
+    });
+  }, [currentPlayingTrack, currentPlayingPlaylist]);
 
   const play = useCallback<PlayerContext["play"]>(
     (playlist, track) => {
