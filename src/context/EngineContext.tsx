@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import SoundCloudAudio from "soundcloud-audio";
 import { useSettingsStore } from "../hooks/stores/settings-store.js";
+import { usePlayerStore } from "../hooks/stores/player-store.js";
 import { normalize } from "../utils.js";
 import Hls from "hls.js";
 
@@ -46,6 +47,10 @@ player._play = (src: string | undefined) => {
     return;
   }
   consecutiveSkips = 0;
+  // the track we play can differ from the one selected if we skipped some
+  usePlayerStore
+    .getState()
+    .setCurrentPlayingTrack(player._playlist.tracks[player._playlistIndex]);
   if (!hls) return originalPlayFn(src);
   // when the browser does not natively support HLS (e.g. Firefox)
   // we use HLS.js to transmux the HLS stream thanks to MediaSource Extensions

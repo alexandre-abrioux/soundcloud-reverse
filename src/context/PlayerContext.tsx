@@ -43,17 +43,17 @@ export const PlayerProvider: React.FC<PropsWithChildren> = ({ children }) => {
       console.info("Track [", currentPlayingTrack?.id, "] >", e.type);
       setPaused(true);
       switch (e.type) {
-        case "playing":
+        case "playing": {
           void audioCtx.resume(); // Fixes muted in Chrome
+          const playingTrack = player._playlist.tracks[player._playlistIndex];
           setCurrentPlayingPlaylist(player._playlist);
-          setCurrentPlayingTrack(
-            player._playlist.tracks[player._playlistIndex],
-          );
+          setCurrentPlayingTrack(playingTrack);
           updateEngine();
           setPaused(false);
           // @ts-expect-error Custom property to reset the wave seek ASAP to zero on track change
-          player.audio.__id = currentPlayingTrack?.id;
+          player.audio.__id = playingTrack.id;
           break;
+        }
         case "seeking":
           setPaused(false);
           break;
