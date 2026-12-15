@@ -35,8 +35,6 @@ player._play = (src: string | undefined) => {
   // some tracks only expose a preview stream, we skip them
   if (!src) {
     consecutiveSkips++;
-    // we stop even if the next track is the one already playing,
-    // so that a "playing" event displays it in place of the skipped one
     player.stop();
     if (consecutiveSkips >= (player._playlist?.tracks.length ?? 0)) {
       console.warn("No playable track found in playlist");
