@@ -7,10 +7,11 @@ declare module "soundcloud-audio" {
     _playlistIndex: number;
     _canPlayHls: boolean;
     play(opts?: { playlistIndex?: number }): void;
-    _play(src: string): void;
+    _play(src: string | undefined): void;
     _loadStream(src: string): Promise<string>;
     playing: string;
     pause(): void;
+    stop(): void;
     previous(): void;
     next(opts: { loop: boolean }): void;
     setTime(time: number): void;

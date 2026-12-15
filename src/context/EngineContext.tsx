@@ -29,8 +29,23 @@ if (hls) {
     player.audio.play();
   });
 }
-const originalPlayFn = player._play;
-player._play = (src: string) => {
+const originalPlayFn = player._play.bind(player);
+let consecutiveSkips = 0;
+player._play = (src: string | undefined) => {
+  // some tracks only expose a preview stream, we skip them
+  if (!src) {
+    consecutiveSkips++;
+    if (consecutiveSkips >= (player._playlist?.tracks.length ?? 0)) {
+      console.warn("No playable track found in playlist");
+      consecutiveSkips = 0;
+      player.stop();
+      return;
+    }
+    console.warn("Track has no full stream, skipping");
+    player.next({ loop: true });
+    return;
+  }
+  consecutiveSkips = 0;
   if (!hls) return originalPlayFn(src);
   // when the browser does not natively support HLS (e.g. Firefox)
   // we use HLS.js to transmux the HLS stream thanks to MediaSource Extensions
