@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { GitHubLink } from "./GitHubLink.js";
 import { Logout } from "./Logout.js";
 import { SettingsContentLeft } from "./SettingsContentLeft.js";
 import { SettingsContentSliders } from "./SettingsContentSliders.js";
@@ -40,7 +41,10 @@ export const SettingsContent = () => {
         </Box>
         <Box display="flex" justifyContent="space-between" mt={2}>
           <SettingsReset />
-          <Logout />
+          <Box display="flex" gap={2}>
+            <GitHubLink />
+            <Logout />
+          </Box>
         </Box>
       </Box>
     </Box>
