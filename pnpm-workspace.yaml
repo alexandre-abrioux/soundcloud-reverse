@@ -48,6 +48,8 @@ overrides:
   "@babel/core@>=7.0.0 <7.29.0": "^7.29.0"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/126
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/103
+  "browserslist@>=4.0.0 <4.28.7": "^4.28.7"
 
 allowBuilds:
   # already handled by optional dependencies
