@@ -24,12 +24,10 @@ export const runAt = (
   };
   initTimeout(timestampMS);
   // timeouts are inaccurate when the browser tab is inactive,
-  // so let's set up the timeout again once the tab becomes active
+  // so let's set up the timeout again whenever the visibility changes
   const windowVisibilityChangeListener = () => {
     clearTimeout(timeout);
-    if (document.visibilityState === "visible") {
-      initTimeout(timestampMS);
-    }
+    initTimeout(timestampMS);
   };
   window.document.addEventListener(
     "visibilitychange",
