@@ -16,9 +16,11 @@ overrides:
   "@eslint/plugin-kit@>=0.0.0 <0.3.4": "^0.3.4"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/38
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/86
-  "brace-expansion@>=1.0.0 <1.1.16": "^1.1.16"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/107
+  "brace-expansion@>=1.0.0 <1.1.21": "^1.1.21"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/83
-  "brace-expansion@>=5.0.0 <5.0.7": "^5.0.7"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/113
+  "brace-expansion@>=5.0.0 <5.0.12": "^5.0.12"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/43
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/82
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/96
@@ -51,6 +53,13 @@ overrides:
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/103
   "browserslist@>=4.0.0 <4.28.7": "^4.28.7"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/101
+  "@humanfs/node@>=0.0.0 <0.16.8": "^0.16.8"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/114
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/123
+  "minimatch@>=11.0.0 <11.0.8": "^11.0.8"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/122
+  "glob@>=14.0.0 <14.0.6": "^14.0.6"
 
 allowBuilds:
   # already handled by optional dependencies
