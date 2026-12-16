@@ -46,6 +46,8 @@ overrides:
   postcss@>=8.0.0 <8.5.18: "^8.5.18"
   # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/80
   "@babel/core@>=7.0.0 <7.29.0": "^7.29.0"
+  # https://github.com/alexandre-abrioux/soundcloud-reverse/security/dependabot/126
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
 
 allowBuilds:
   # already handled by optional dependencies
