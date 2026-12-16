@@ -22,6 +22,9 @@ type AuthContext = {
   isConnected: boolean;
 };
 
+// background tabs throttle timers, so we should refresh ahead of expiry
+const REFRESH_MARGIN_MS = 5 * 60 * 1000;
+
 export const AuthContext = createContext<AuthContext>({} as AuthContext);
 AuthContext.displayName = "AuthContext";
 
@@ -112,7 +115,9 @@ export const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
   useEffect(() => {
     if (!accessTokenExpiresAt) return;
     // Will refresh right away on page load if the REFRESH_AT time is already passed
-    return runAt(Number(accessTokenExpiresAt), () => renew(refreshToken));
+    return runAt(Number(accessTokenExpiresAt) - REFRESH_MARGIN_MS, () =>
+      renew(refreshToken),
+    );
   }, [refreshToken, accessTokenExpiresAt, renew]);
 
   const connect = useCallback(async () => {
